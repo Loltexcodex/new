@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloxTool - Ayuda para tu Cuenta</title>
+    <!-- Importación de la fuente de estilo de cuento de hadas -->
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #A0522D; /* Marrón ocre para acentos */
+            --secondary-color: #FFA500; /* Naranja vibrante para botones */
+            --bg-color-paper: #FFF8E1; /* Color de pergamino cremoso */
+            --text-color-dark: #3E2723; /* Marrón oscuro para el texto */
+            --bg-color-forest: #2E8B57; /* Verde bosque para el fondo */
+        }
+        
+        body {
+            background: #4B382F url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E") repeat;
+            font-family: 'Patrick Hand', cursive;
+            color: var(--text-color-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            background-size: 400px;
+            overflow-y: auto;
+        }
+
+        /* --- CONTAINER ESTILO PERGAMINO --- */
+        .container {
+            background-color: var(--bg-color-paper);
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            max-width: 800px;
+            text-align: center;
+            border: 5px solid var(--primary-color);
+            border-style: double;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+            animation: emerge 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            max-height: 95vh;
+            overflow-y: auto;
+            /* Textura de papel */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100' opacity='0.2'%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23g)'/%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%' cy='50%' r='50%' fx='50%' fy='50%'%3E%3Cstop offset='0%25' style='stop-color:%23fff;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23fff;stop-opacity:0'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/svg%3E");
+            background-size: 500px;
+        }
+
+        @keyframes emerge {
+            0% { opacity: 0; transform: scale(0.8) rotateX(-90deg); }
+            100% { opacity: 1; transform: scale(1) rotateX(0deg); }
+        }
+        
+        /* --- HEADER & TEXTO --- */
+        .header h1 {
+            font-family: 'Indie Flower', cursive;
+            font-size: clamp(3em, 6vw, 5em);
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 0 var(--primary-color), 4px 4px 0 #8B4513;
+        }
+
+        .header h2 {
+            font-size: clamp(1.5em, 2.5vw, 2em);
+            font-weight: 400;
+            color: var(--text-color-dark);
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+
+        /* --- CONTENEDOR DE PASOS --- */
+        .step-container {
+            display: none;
+            flex-direction: column;
+            gap: 25px;
+            animation: paperCurl 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            padding-top: 20px;
+        }
+        
+        .step-container.active {
+            display: flex;
+        }
+        
+        @keyframes paperCurl {
+            from { transform: scale(0.95) translateY(10px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .step-content p {
+            font-size: clamp(1em, 2vw, 1.2em);
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .step-content .icon {
+            font-size: 4em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        /* --- INPUTS Y TEXTAREA --- */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .input-group::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px dashed var(--primary-color);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+        
+        .input-group label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+            color: var(--primary-color);
+        }
+
+        .storybook-input, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid var(--primary-color);
+            background: var(--bg-color-paper);
+            color: var(--text-color-dark);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1em;
+            resize: vertical;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            height: 150px;
+        }
+
+        .storybook-input::placeholder, textarea::placeholder {
+            color: #7B684E;
+        }
+
+        .storybook-input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+        }
+        
+        /* --- BOTONES --- */
+        .cta-button, .copy-button, .modal-close {
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            background: var(--secondary-color);
+            color: var(--text-color-dark);
+            padding: 18px 35px;
+            font-size: clamp(1.1em, 2vw, 1.2em);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Indie Flower', cursive;
+            border: 3px solid var(--primary-color);
+        }
+
+        .cta-button:hover, .copy-button:hover, .modal-close:hover {
+            background: var(--primary-color);
+            color: var(--bg-color-paper);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-button:active, .copy-button:active, .modal-close:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:disabled {
+            background: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* --- RESULTADO Y CARGA --- */
+        .result-section {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .result-box {
+            background: #F5F5DC;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px dashed var(--primary-color);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            font-family: 'Patrick Hand', cursive;
+            line-height: 1.6;
+        }
+        
+        .copy-button {
+            background: var(--secondary-color);
+            color: var(--text-color-dark);
+        }
+
+        .copy-button:hover {
+            background: var(--primary-color);
+            color: var(--bg-color-paper);
+        }
+
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .loading-text {
+            font-size: 1.2em;
+            color: var(--text-color-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--secondary-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* --- MODAL --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: var(--bg-color-paper);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            max-width: 90%;
+            box-sizing: border-box;
+            border: 3px double var(--primary-color);
+            animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-content h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-family: 'Indie Flower', cursive;
+        }
+        
+        .modal-close {
+            background: var(--primary-color);
+            color: var(--bg-color-paper);
+        }
+
+        /* --- FOOTER & LISTAS --- */
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: var(--text-color-dark);
+            opacity: 0.8;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .step-list {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .step-list li {
+            background: #F5F5DC;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-list li:hover {
+            transform: translateY(-5px);
+            background: #EDEAE5;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-list .step-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--secondary-color);
+            line-height: 1;
+            flex-shrink: 0;
+            text-shadow: 1px 1px 0 var(--primary-color);
+        }
+        
+        .step-list p {
+            margin: 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+            color: var(--text-color-dark);
+        }
+        
+        .step-list a {
+            color: var(--primary-color);
+            text-decoration: underline;
+            transition: color 0.3s ease;
+        }
+
+        .step-list a:hover {
+            color: var(--secondary-color);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .public-appeals-section {
+            margin-top: 40px;
+            text-align: left;
+            border-top: 2px dashed var(--primary-color);
+            padding-top: 20px;
+        }
+
+        .public-appeals-section h3 {
+            font-family: 'Indie Flower', cursive;
+            font-size: 2em;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .appeal-item {
+            background: #F5F5DC;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .appeal-item h4 {
+            margin: 0 0 5px;
+            color: var(--text-color-dark);
+            font-size: 1.1em;
+        }
+
+        .appeal-item pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Patrick Hand', cursive;
+            margin: 0;
+            color: var(--text-color-dark);
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+        .hand-drawn-icon {
+            width: 50px;
+            height: 50px;
+            fill: var(--primary-color);
+            transition: transform 0.3s ease-out;
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+
+        .hand-drawn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .main-hand-drawn-icon {
+            width: 80px;
+            height: 80px;
+            fill: var(--secondary-color);
+            margin-bottom: 15px;
+            transition: transform 0.5s ease;
+            filter: drop-shadow(4px 4px 2px rgba(0,0,0,0.2));
+            animation: float 2s infinite ease-in-out alternate;
+        }
+        
+        @keyframes float {
+            from { transform: translateY(0px) rotate(-3deg); }
+            to { transform: translateY(-5px) rotate(3deg); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <!-- Ícono principal de estilo dibujado a mano -->
+        <svg class="main-hand-drawn-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50,10 A40,40 0 1,1 50,90 A40,40 0 1,1 50,10 Z M50,10 C60,20 75,35 75,50 C75,65 60,80 50,90 C40,80 25,65 25,50 C25,35 40,20 50,10 Z" stroke-width="3" stroke="#A0522D" fill="none" transform="rotate(30, 50, 50)"/>
+            <path d="M50,15 L50,85 M20,50 L80,50" stroke-width="3" stroke="#A0522D" fill="none" />
+        </svg>
+        <h1>BloxTool Ayuda de Cuenta</h1>
+        <h2>Guía para tu mensaje de apelación</h2>
+    </div>
+
+    <!-- Paso 1: Pantalla de Bienvenida -->
+    <div id="step1" class="step-container active">
+        <div class="step-content">
+            <!-- Ícono dibujado a mano para el paso 1 -->
+            <svg class="hand-drawn-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20,20 C10,30 10,70 20,80 L80,80 C90,70 90,30 80,20 L20,20 Z" stroke="#A0522D" stroke-width="4" fill="#EADFBE"/>
+                <path d="M35,35 L65,35 M35,50 L65,50 M35,65 L55,65" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p>Aquí te ayudaremos a redactar un mensaje de apelación profesional y efectivo para tu cuenta de Roblox. Nuestro objetivo es que te comuniques de manera clara y directa con el equipo de soporte.</p>
+            <p><strong>Tu ID de usuario (para compartir):</strong> <span id="userIdSpan">Cargando...</span></p>
+            <button id="startButton" class="cta-button">
+                Empezar
+            </button>
+        </div>
+    </div>
+
+    <!-- Paso 2: Formulario de Entrada del Usuario -->
+    <div id="step2" class="step-container">
+        <div class="step-content">
+            <!-- Ícono dibujado a mano para el paso 2 -->
+            <svg class="hand-drawn-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20,80 L20,20 Q25,10 30,20 L50,60 L70,20 Q75,10 80,20 L80,80" stroke="#A0522D" stroke-width="4" fill="none"/>
+                <path d="M20,80 L80,80" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <h3>Paso 1: Información de tu Cuenta</h3>
+            <p>Introduce tu nombre de usuario y explica el motivo por el que tu cuenta fue baneada. Sé lo más detallado posible.</p>
+        </div>
+        <form id="appealForm" class="form-section">
+            <div class="input-group">
+                <label for="usernameInput">Tu Nombre de Usuario en Roblox</label>
+                <input type="text" id="usernameInput" class="storybook-input" placeholder="Tu nombre de usuario">
+            </div>
+            <div class="input-group">
+                <label for="banReason">Motivo del baneo</label>
+                <textarea id="banReason" class="storybook-input" placeholder="Ejemplo: Fui baneado por 'exploiting', pero creo que fue un error del sistema porque..."></textarea>
+            </div>
+            <button type="submit" class="cta-button">
+                Generar Mensaje de Apelación
+            </button>
+        </form>
+    </div>
+
+    <!-- Paso 3: Resultado y botón de "Ir a los pasos de envío" -->
+    <div id="step3" class="step-container">
+        <div id="loadingIndicator" class="loading-container" style="display: none;">
+            <div class="loading-text">Generando tu mensaje...</div>
+            <div class="loading-spinner"></div>
+            <p id="loadingMessages">Buscando la mejor redacción...</p>
+        </div>
+        <div id="result" class="result-section" style="display: none;">
+            <div class="step-content">
+                <!-- Ícono dibujado a mano para el resultado -->
+                <svg class="hand-drawn-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20,20 L80,20 L80,80 L20,80 Z" stroke="#3E2723" stroke-width="4" fill="none"/>
+                    <path d="M25,30 L75,30 M25,40 L75,40 M25,50 L75,50 M35,60 L65,60" stroke="#A0522D" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M45,70 L55,70 M50,70 L50,80" stroke="#A0522D" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h3>Paso 2: Mensaje de Apelación Generado</h3>
+                <p>Tu mensaje está listo. Cópialo y pégalo en el formulario de soporte de Roblox.</p>
+            </div>
+            <div id="appealText" class="result-box"></div>
+            <div class="button-group">
+                <button id="copyButton" class="copy-button">Copiar Mensaje</button>
+                <button id="goToReportStepsButton" class="copy-button">Pasos de Envío</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paso 4: Instrucciones finales -->
+    <div id="step4" class="step-container">
+        <div class="step-content">
+            <!-- Ícono dibujado a mano para el envío -->
+            <svg class="hand-drawn-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10,20 L50,50 L90,20 L90,80 L10,80 Z" stroke="#A0522D" stroke-width="4" fill="#EADFBE"/>
+                <path d="M10,20 L90,20" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+                <path d="M50,50 L50,80" stroke="#A0522D" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <h3>Paso 3: Envío del Mensaje</h3>
+            <p>Sigue estos sencillos pasos para enviar tu apelación a Roblox.</p>
+        </div>
+        <ul class="step-list">
+            <li>
+                <span class="step-number">1</span>
+                <p>Visita la página de soporte de Roblox: <a href="https://www.roblox.com/support" target="_blank">roblox.com/support</a>.</p>
+            </li>
+            <li>
+                <span class="step-number">2</span>
+                <p>Completa el formulario y selecciona la opción de "Apelar una cuenta desterrada".</p>
+            </li>
+            <li>
+                <span class="step-number">3</span>
+                <p>Pega tu mensaje generado en la sección "Descripción del problema".</p>
+            </li>
+            <li>
+                <span class="step-number">4</span>
+                <p>Envía la apelación y espera una respuesta del equipo de soporte.</p>
+            </li>
+        </ul>
+        <button id="resetButton" class="cta-button" style="margin-top: 20px;">
+            Comenzar de Nuevo
+        </button>
+    </div>
+
+    <!-- Sección de Apelaciones Públicas -->
+    <div class="public-appeals-section">
+        <h3>Apelaciones Públicas Recientes</h3>
+        <div id="publicAppealsList">
+            <p>Cargando apelaciones...</p>
+        </div>
+    </div>
+
+    <!-- Modal para mensajes de error o alerta -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <p id="modalMessage"></p>
+            <button id="modalCloseButton" class="modal-close">Entendido</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 BloxTool - Tu ayuda para apelaciones</p>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Variables globales proporcionadas por el entorno de Canvas
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    // Referencias a los elementos del DOM
+    const startButton = document.getElementById('startButton');
+    const form = document.getElementById('appealForm');
+    const usernameInput = document.getElementById('usernameInput');
+    const banReasonInput = document.getElementById('banReason');
+    const goToReportStepsButton = document.getElementById('goToReportStepsButton');
+    const copyButton = document.getElementById('copyButton');
+    const resetButton = document.getElementById('resetButton');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const step4 = document.getElementById('step4');
+    const appealText = document.getElementById('appealText');
+    const resultSection = document.getElementById('result');
+    const ctaButton = form.querySelector('.cta-button');
+    const loadingMessages = document.getElementById('loadingMessages');
+    const userIdSpan = document.getElementById('userIdSpan');
+    const publicAppealsList = document.getElementById('publicAppealsList');
+    
+    // Modal
+    const messageModal = document.getElementById('messageModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalCloseButton = document.getElementById('modalCloseButton');
+
+    // Variables de estado
+    let generatedAppealText = '';
+    let db, auth;
+    let userId;
+
+    // Muestra mensajes personalizados en un modal
+    const showMessageModal = (title, message) => {
+        modalTitle.innerText = title;
+        modalMessage.innerText = message;
+        messageModal.style.display = 'flex';
+    };
+
+    // Oculta el modal
+    const hideMessageModal = () => {
+        modalTitle.innerText = '';
+        modalMessage.innerText = '';
+        messageModal.style.display = 'none';
+    };
+
+    // Inicialización de Firebase
+    const setupFirebase = async () => {
+        if (Object.keys(firebaseConfig).length === 0) {
+            console.error("Firebase no está configurado. La funcionalidad de la base de datos no funcionará.");
+            return;
+        }
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            // Escuchar cambios en el estado de autenticación
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    userId = user.uid;
+                    userIdSpan.innerText = userId;
+                    // Iniciar la escucha de apelaciones públicas solo después de la autenticación
+                    setupPublicAppealsListener();
+                } else {
+                    // Si no hay usuario autenticado, iniciar sesión con el token personalizado o de forma anónima
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                }
+            });
+
+        } catch (error) {
+            console.error("Error al configurar Firebase:", error);
+            showMessageModal("Error de inicialización", "Hubo un problema al conectar con la base de datos.");
+        }
+    };
+
+    // Configurar el listener para las apelaciones públicas
+    const setupPublicAppealsListener = () => {
+        if (!db) {
+            console.error("La base de datos no está inicializada.");
+            return;
+        }
+
+        const publicAppealsColRef = collection(db, `artifacts/${appId}/public/data/appeals`);
+        onSnapshot(publicAppealsColRef, (snapshot) => {
+            const appeals = [];
+            snapshot.forEach(doc => {
+                appeals.push(doc.data());
+            });
+            displayPublicAppeals(appeals);
+        }, (error) => {
+            console.error("Error al escuchar las apelaciones públicas:", error);
+        });
+    };
+
+    // Renderizar la lista de apelaciones públicas
+    const displayPublicAppeals = (appeals) => {
+        if (appeals.length === 0) {
+            publicAppealsList.innerHTML = '<p>No hay apelaciones públicas todavía. ¡Sé el primero en generar una!</p>';
+            return;
+        }
+        publicAppealsList.innerHTML = '';
+        appeals.forEach(appeal => {
+            const appealItem = document.createElement('div');
+            appealItem.classList.add('appeal-item');
+            const username = appeal.username || 'Anónimo';
+            const appealContent = appeal.content || 'Sin contenido.';
+            appealItem.innerHTML = `
+                <h4>Apelación de: ${username}</h4>
+                <pre>${appealContent}</pre>
+            `;
+            publicAppealsList.appendChild(appealItem);
+        });
+    };
+
+    // API configuration (key will be automatically provided by the Canvas environment)
+    const apiKey = "AIzaSyAEmIgdw38Iclu0BbVqH3H9VQOI5UGrs9s"; 
+    const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + apiKey;
+
+    // Cambia el paso visible
+    const changeStep = (stepToShow) => {
+        const steps = [step1, step2, step3, step4];
+        steps.forEach(step => step.classList.remove('active'));
+        stepToShow.classList.add('active');
+    };
+    
+    // Animate loading messages
+    const loadingMessagesList = [
+        'Analizando los detalles de tu caso...',
+        'Redactando tu mensaje de apelación...',
+        'Ajustando el tono para el equipo de soporte...',
+        'Revisando el texto en busca de claridad...',
+        'Preparando el mensaje para su envío...'
+    ];
+    let messageIndex = 0;
+    let messageInterval;
+    const startLoadingMessages = () => {
+        messageIndex = 0;
+        loadingMessages.innerText = loadingMessagesList[messageIndex];
+        messageInterval = setInterval(() => {
+            messageIndex = (messageIndex + 1) % loadingMessagesList.length;
+            loadingMessages.innerText = loadingMessagesList[messageIndex];
+        }, 2000);
+    };
+    
+    const stopLoadingMessages = () => {
+        clearInterval(messageInterval);
+    };
+
+    // Maneja el envío del formulario y la llamada a la API
+    const generateAppeal = async (event) => {
+        event.preventDefault();
+        
+        const username = usernameInput.value;
+        const userPrompt = banReasonInput.value;
+
+        if (!username.trim() || !userPrompt.trim()) {
+            showMessageModal('¡Atención!', 'Por favor, completa ambos campos para continuar.');
+            return;
+        }
+
+        // Muestra el indicador de carga y el paso 3
+        changeStep(step3);
+        loadingIndicator.style.display = 'flex';
+        resultSection.style.display = 'none';
+        ctaButton.disabled = true;
+        startLoadingMessages(); // Inicia la animación de mensajes
+        
+        try {
+            const systemPrompt = `Tu tarea es actuar como un experto en apelaciones de Roblox. Con la información proporcionada por el usuario y utilizando la búsqueda en Google para encontrar la mejor manera de apelar un baneo en Roblox, debes crear un mensaje de apelación conciso, respetuoso y persuasivo. Tu respuesta debe ser un mensaje directo para el equipo de soporte de Roblox, sin introducciones ni conclusiones adicionales. Asegúrate de incluir detalles relevantes sobre el caso, como el nombre de usuario, y expresar remordimiento y comprensión de las reglas.`;
+            const userQuery = `Mi cuenta de Roblox, con nombre de usuario "${username}", fue baneada. El motivo es: "${userPrompt}". Por favor, ayúdame a redactar el mejor mensaje de apelación para recuperarla.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+            
+            // Lógica de reintento con backoff exponencial para la llamada a la API
+            let retryCount = 0;
+            const maxRetries = 3;
+            let response;
+            while (retryCount < maxRetries) {
+                try {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.status !== 429) {
+                        break; // Sale del bucle si no es un error de límite de tasa
+                    }
+                    retryCount++;
+                    const backoffTime = Math.pow(2, retryCount) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, backoffTime));
+                } catch (error) {
+                    throw error;
+                }
+            }
+
+            if (!response || !response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error.message || `Error de la API: ${response.statusText}`);
+            }
+
+            const result = await response.json();
+            const candidate = result.candidates?.[0];
+            
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                generatedAppealText = candidate.content.parts[0].text;
+                appealText.innerText = generatedAppealText;
+                resultSection.style.display = 'block';
+
+                // Guardar la apelación en Firestore
+                if (db) {
+                    const publicAppealsColRef = collection(db, `artifacts/${appId}/public/data/appeals`);
+                    await addDoc(publicAppealsColRef, {
+                        username: username,
+                        content: generatedAppealText,
+                        userId: userId,
+                        timestamp: serverTimestamp()
+                    });
+                }
+            } else {
+                showMessageModal('Mensaje incompleto', 'No se pudo generar un mensaje completo. Inténtalo de nuevo.');
+                appealText.innerText = 'No se pudo generar una apelación. Inténtalo de nuevo.';
+                resultSection.style.display = 'block';
+            }
+
+        } catch (error) {
+            console.error("Error al generar la apelación o guardar en Firestore:", error);
+            showMessageModal('Error', `Ocurrió un error al generar la apelación: ${error.message}.`);
+            appealText.innerText = `Ocurrió un error al generar la apelación. Por favor, revisa la consola para más detalles.`;
+            resultSection.style.display = 'block';
+        } finally {
+            // Oculta el indicador de carga y habilita el botón
+            stopLoadingMessages();
+            loadingIndicator.style.display = 'none';
+            ctaButton.disabled = false;
+        }
+    };
+    
+    // Función para copiar el texto al portapapeles
+    const copyToClipboard = () => {
+        const textToCopy = appealText.innerText;
+        const tempTextArea = document.createElement('textarea');
+        tempTextArea.value = textToCopy;
+        document.body.appendChild(tempTextArea);
+        tempTextArea.select();
+        try {
+            document.execCommand('copy');
+            showMessageModal('¡Mensaje copiado!', 'Ahora puedes pegarlo en tu formulario de reporte.');
+        } catch (err) {
+            console.error('No se pudo copiar el texto: ', err);
+            showMessageModal('Error al copiar', 'No se pudo copiar el mensaje. Por favor, cópialo manualmente.');
+        }
+        document.body.removeChild(tempTextArea);
+    };
+
+    // Escuchadores de eventos para la navegación
+    startButton.addEventListener('click', () => changeStep(step2));
+    form.addEventListener('submit', generateAppeal);
+    goToReportStepsButton.addEventListener('click', () => changeStep(step4));
+    copyButton.addEventListener('click', copyToClipboard);
+    resetButton.addEventListener('click', () => {
+        changeStep(step1);
+        resultSection.style.display = 'none';
+        usernameInput.value = '';
+        banReasonInput.value = '';
+        generatedAppealText = '';
+    });
+    modalCloseButton.addEventListener('click', hideMessageModal);
+
+    // Iniciar la configuración de Firebase
+    setupFirebase();
+</script>
+
+</body>
+</html>
